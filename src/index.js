@@ -5,13 +5,10 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
-const connectDB = require('./config/db.js'); // 1. Import the connection function
-// 2. Call the connection function to establish a connection
-connectDB();
+const connectDB = require('./config/db.js');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
 
 // Import main router
 const mainRouter = require('./routes');
@@ -35,6 +32,19 @@ app.use('/api/v1', mainRouter);
 app.use(errorHandler);
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+const startServer = async () => {
+  try {
+    // Connect to database first
+    await connectDB();
+    
+    // Then start the server
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running at http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+};
+
+startServer();

@@ -17,4 +17,10 @@ router.get('/:postId', postController.getPostById);
 // CREATE new post
 router.post('/', postController.createPost);
 
+// UPDATE post by ID (PATCH)
+router.patch('/:postId', postController.updatePost);
+
+// DELETE post by ID
+router.delete('/:postId', postController.deletePost);
+
 module.exports = router;

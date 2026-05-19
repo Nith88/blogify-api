@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
 const connectDB = require('./config/db.js');
 
@@ -19,6 +20,7 @@ const errorHandler = require('./middleware/errorHandler');
 // Global Middleware
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser()); // ✅ CRITICAL: Initialize cookie parser
 
 // Optional root route (allowed)
 app.get('/', (req, res) => {
